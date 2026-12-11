@@ -1,3 +1,163 @@
+<!-- Chat with Mou: Floating Button & Popup -->
+<style>
+  #mou-launcher {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9998;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #0a1a33;
+    color: #facc15;
+    border: 2px solid #facc15;
+    border-radius: 9999px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(7, 19, 38, 0.35);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  #mou-launcher:hover {
+    background: #13315c;
+    transform: translateY(-1px);
+  }
+  #mou-popup-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(7, 19, 38, 0.55);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #mou-popup-backdrop.open {
+    display: flex;
+  }
+  #mou-popup {
+    width: min(960px, 100%);
+    height: min(720px, 90vh);
+    display: flex;
+    flex-direction: column;
+    background: #071326;
+    border: 2px solid #facc15;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+  #mou-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #0a1a33;
+    border-bottom: 1px solid #1e3d6b;
+    color: #facc15;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  #mou-popup-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #mou-popup-ext {
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  #mou-popup-ext:hover {
+    color: #facc15;
+  }
+  #mou-popup-close {
+    background: transparent;
+    border: 1px solid #254980;
+    color: #e2e8f0;
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  #mou-popup-close:hover {
+    border-color: #facc15;
+    color: #facc15;
+  }
+  #mou-popup iframe {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #071326;
+  }
+</style>
+
+<button
+  id="mou-launcher"
+  type="button"
+  aria-label="Chat with Mou"
+  title="Chat with Mou"
+>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+  </svg>
+  <span>Chat with Mou</span>
+</button>
+
+<div id="mou-popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="mou-popup-title">
+  <div id="mou-popup">
+    <div id="mou-popup-header">
+      <span id="mou-popup-title">Chat with Mou</span>
+      <div id="mou-popup-actions">
+        <a id="mou-popup-ext" href="https://belmont-match-desk.ai.studio" target="_blank" rel="noopener noreferrer">
+          Open in tab &#8599;
+        </a>
+        <button id="mou-popup-close" type="button" aria-label="Close popup">&times;</button>
+      </div>
+    </div>
+    <iframe
+      id="mou-iframe"
+      src="https://belmont-match-desk.ai.studio"
+      title="Chat with Mou — Belmont Grand DT"
+      allow="clipboard-write"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var launcher = document.getElementById('mou-launcher');
+    var backdrop = document.getElementById('mou-popup-backdrop');
+    var closeBtn = document.getElementById('mou-popup-close');
+
+    function openPopup() {
+      backdrop.classList.add('open');
+    }
+
+    function closePopup() {
+      backdrop.classList.remove('open');
+    }
+
+    launcher.addEventListener('click', openPopup);
+    closeBtn.addEventListener('click', closePopup);
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closePopup();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) closePopup();
+    });
+  })();
+</script>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
