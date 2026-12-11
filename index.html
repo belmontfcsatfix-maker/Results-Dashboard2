@@ -52,6 +52,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     padding: 10px 16px;
     background: #0a1a33;
     border-bottom: 1px solid #1e3d6b;
@@ -59,6 +60,20 @@
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 14px;
     font-weight: 700;
+  }
+  #mou-popup-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #mou-popup-ext {
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  #mou-popup-ext:hover {
+    color: #facc15;
   }
   #mou-popup-close {
     background: transparent;
@@ -100,13 +115,19 @@
   <div id="mou-popup">
     <div id="mou-popup-header">
       <span id="mou-popup-title">Chat with Mou</span>
-      <button id="mou-popup-close" type="button" aria-label="Close popup">&times;</button>
+      <div id="mou-popup-actions">
+        <a id="mou-popup-ext" href="https://belmont-match-desk.ai.studio" target="_blank" rel="noopener noreferrer">
+          Open in tab &#8599;
+        </a>
+        <button id="mou-popup-close" type="button" aria-label="Close popup">&times;</button>
+      </div>
     </div>
     <iframe
       id="mou-iframe"
-      data-src="YOUR_PUBLISHED_APP_URL"
+      src="https://belmont-match-desk.ai.studio"
       title="Chat with Mou — Belmont Grand DT"
-      loading="lazy"
+      allow="clipboard-write"
+      referrerpolicy="no-referrer-when-downgrade"
     ></iframe>
   </div>
 </div>
@@ -116,12 +137,8 @@
     var launcher = document.getElementById('mou-launcher');
     var backdrop = document.getElementById('mou-popup-backdrop');
     var closeBtn = document.getElementById('mou-popup-close');
-    var iframe = document.getElementById('mou-iframe');
 
     function openPopup() {
-      if (!iframe.getAttribute('src')) {
-        iframe.setAttribute('src', iframe.getAttribute('data-src'));
-      }
       backdrop.classList.add('open');
     }
 
@@ -139,7 +156,6 @@
     });
   })();
 </script>
-
 
 
 
